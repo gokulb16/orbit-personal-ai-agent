@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1416"><meta name="description" content="Install Orbit, a browser-first personal AI agent.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: https://accounts.google.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https: http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Orbit • Personal AI Agent</title>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="./"><img src="./icon-192.png" alt=""><div>Orbit<span>PERSONAL AGENT</span></div></a>
+  <nav aria-label="Navigation">
+    <button class="nav active" data-view="home"><span>◉</span> Overview</button>
+    <button class="nav" data-view="assistant"><span>✧</span> Assistant</button>
+    <button class="nav" data-view="reminders"><span>✓</span> Reminders</button>
+    <button class="nav" data-view="actions"><span>↗</span> Actions</button>
+    <button class="nav" data-view="connections"><span>▦</span> Connections</button>
+    <button class="nav" data-view="activity"><span>◷</span> Activity</button>
+  </nav>
+  <div class="sidefoot"><div class="local"><i></i> Local-first workspace</div><p>No ChatGPT account required</p><button id="install" class="secondary full">Install app</button></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="subtle">YOUR PRIVATE WORKSPACE</span><strong id="page-title">Overview</strong></div><div class="status-pill" id="server-state"><i></i> Browser workspace ready</div></header>
+<div id="alert" class="alert" role="status" hidden></div>
+<section id="home" class="view">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow"><i></i> YOUR DIGITAL CO-PILOT</div><h1>Make your day<br>work for <em>you.</em></h1><p>One private workspace for your messages, schedule and connected services. Ask Orbit what you need, then review before it acts.</p><div class="buttons"><button class="primary" data-go="assistant">Ask Orbit <span>↗</span></button><button class="secondary" data-go="connections">Connect accounts</button></div></div>
+    <div class="orbital" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orb-center">✧</div><div class="planet p1">G</div><div class="planet p2">✉</div><div class="planet p3">31</div></div>
+  </div>
+  <div class="section-head"><h2>Connected apps</h2><button class="text-btn" data-go="connections">Manage connections →</button></div>
+  <div class="service-grid">
+    <article class="service"><div class="service-top"><div class="appicon mail">M</div><span id="gmail-badge" class="badge">Not connected</span></div><h3>Gmail</h3><p>Search, read and send emails.</p><button class="text-btn" data-act="gmail.search">Search inbox →</button></article>
+    <article class="service"><div class="service-top"><div class="appicon calendar">31</div><span id="cal-badge" class="badge">Not connected</span></div><h3>Google Calendar</h3><p>View and manage your schedule.</p><button class="text-btn" data-act="calendar.list">View events →</button></article>
+    <article class="service"><div class="service-top"><div class="appicon tasks">✓</div><span id="tasks-badge" class="badge">Not connected</span></div><h3>Google Tasks</h3><p>Create, view and complete reminders.</p><button class="text-btn" data-go="reminders">Manage reminders →</button></article>
+    <article class="service"><div class="service-top"><div class="appicon whatsapp">◉</div><span id="wa-badge" class="badge">Manual send</span></div><h3>WhatsApp</h3><p>Draft personal messages or use Business API.</p><button class="text-btn" data-act="whatsapp.open">Prepare a message →</button></article>
+  </div>
+  <div class="section-head"><h2>Quick start</h2></div>
+  <div class="quick-grid">
+    <button class="quick" data-prompt="Show my unread emails"><span class="quick-icon">✉</span><span><strong>Unread emails</strong><small>Find what's new in your inbox</small></span><b>↗</b></button>
+    <button class="quick" data-prompt="What is on my calendar in the next 7 days?"><span class="quick-icon">◷</span><span><strong>Plan my week</strong><small>Review upcoming events</small></span><b>↗</b></button>
+    <button class="quick" data-act="gmail.send"><span class="quick-icon">✎</span><span><strong>Compose email</strong><small>Write and review before sending</small></span><b>↗</b></button>
+    <button class="quick" data-go="connections"><span class="quick-icon">＋</span><span><strong>Add a service</strong><small>Extend your agent with APIs</small></span><b>↗</b></button>
+  </div>
+</section>
+<section id="assistant" class="view" hidden>
+  <div class="view-intro"><div><h1>Assistant</h1><p>Ask questions or request actions in natural language.</p></div><button id="clear-chat" class="secondary">Clear chat</button></div>
+  <div class="modelbar"><i></i><span id="model-indicator">Local AI model not selected</span><button class="text-btn" data-go="connections">Configure Ollama →</button></div>
+  <div class="chat-shell">
+    <div id="messages" class="messages" aria-live="polite"><div class="welcome"><img src="./icon-192.png" alt=""><h2>How can I help?</h2><p>Try asking me to find an email, set a reminder, schedule an event, or draft a message.</p><div class="suggestions"><button data-prompt="Show unread emails from my inbox">Find unread emails</button><button data-prompt="Show my events for this week">Check my calendar</button><button data-prompt="Show my open Google Tasks reminders">Show my reminders</button><button data-prompt="Help me draft a WhatsApp message">Draft a WhatsApp message</button></div></div></div>
+    <div id="chat-preview"></div>
+    <form id="chat-form"><textarea id="chat-input" rows="2" placeholder="Ask Orbit anything…" required aria-label="Your message"></textarea><button id="send" class="primary" type="submit">Send ↑</button></form>
+    <div class="fine">AI runs on your computer through Ollama. No action is executed until you approve it.</div>
+  </div>
+</section>
+<section id="reminders" class="view" hidden>
+  <div class="view-intro"><div><h1>Reminders</h1><p>Stay on top of tasks and get scheduled alerts through Google.</p></div><span id="tasks-connect-badge" class="badge">Not connected</span></div>
+  <div class="connect-grid">
+    <article class="panel"><div class="panel-head"><div class="appicon tasks">✓</div><div><h2>Google Tasks</h2><p>Due dates &amp; to-do lists</p></div></div><p>Tasks are saved in your Google account and sync with Google Tasks. Use the default list or choose another list.</p><div class="reminder-buttons"><button class="primary" data-act="tasks.create">Create reminder</button><button class="secondary" data-act="tasks.list">View reminders</button><button class="secondary" data-act="tasks.lists">Browse task lists</button></div><p class="fine">Supports dates, not exact notification times. <a href="https://tasks.google.com/" target="_blank" rel="noreferrer">Open Google Tasks ↗</a></p></article>
+    <article class="panel"><div class="panel-head"><div class="appicon calendar">◷</div><div><h2>Timed reminders</h2><p>Google Calendar alerts</p></div></div><p>For a specific date and time, Orbit creates a short Calendar event with a notification at its start. Google handles delivery; enable Calendar notifications on your phone or computer.</p><div class="reminder-buttons"><button class="primary" data-act="calendar.reminder">Set timed reminder</button><button class="secondary" data-act="calendar.list">View upcoming events</button></div></article>
+  </div>
+  <div class="callout"><strong>First time?</strong><p>Enable Google Tasks API in your existing Google Cloud project, add the Tasks scope, and authorize Google again. <button data-go="connections" class="text-btn">Manage Google connection →</button></p></div>
+</section>
+<section id="actions" class="view" hidden>
+  <div class="view-intro"><div><h1>Actions</h1><p>Use connected apps directly, even without an AI model.</p></div></div>
+  <div class="action-layout"><article class="panel"><h2>Prepare an action</h2><form id="action-form"><label>Action<select id="action-select"></select></label><div id="action-fields"></div><button class="primary full" type="submit">Review action ↗</button></form></article><div><div id="manual-preview"></div><article id="results" class="panel" hidden><h2>Result</h2><div id="result-content"></div><button id="summarize" class="secondary full">Discuss result with AI</button></article><article id="action-hint" class="panel muted-panel"><div class="mini-orb">↗</div><h3>You're in control.</h3><p>Choose an action and review the exact details before Orbit sends or changes anything.</p></article></div></div>
+</section>
+<section id="connections" class="view" hidden>
+  <div class="view-intro"><div><h1>Connections</h1><p>Manage your services and local AI. Connection tokens stay in memory for this session.</p></div><button id="refresh" class="secondary">Refresh status</button></div>
+  <div class="connect-grid">
+  <article class="panel"><div class="panel-head"><div class="appicon ai">✧</div><div><h2>Ollama</h2><p>Local AI engine</p></div></div><p>Use an installed local chat model without a ChatGPT subscription. Cloud models are excluded.</p><details><summary>One-time Ollama setup for this web app</summary><ol><li>Quit Ollama from the Windows system tray.</li><li>Search Windows for <b>Edit environment variables for your account</b>.</li><li>Add or append the exact website origin below to <code>OLLAMA_ORIGINS</code>; keep Ollama bound to localhost. Do not use a wildcard or expose port 11434.</li><li><code id="site-origin"></code></li><li>Start Ollama again, then detect models. Allow the browser loopback/local network prompt if shown.</li></ol><p class="fine">This origin may be shared by your other GitHub Pages apps. Only allow it if you trust all pages on your account.</p></details><button id="scan-models" class="secondary full">Detect installed models</button><form id="model-form"><label>Model<select id="model-select"><option value="">Detect models first</option></select></label><button type="submit" class="primary full">Use model</button></form><p class="fine"><a href="https://ollama.com/download" target="_blank" rel="noreferrer">Get Ollama</a> if not already installed, then run <code>ollama pull qwen2.5:3b</code> or use an existing model.</p></article>
+  <article class="panel"><div class="panel-head"><div class="appicon google">G</div><div><h2>Google</h2><p>Gmail + Calendar + Tasks</p></div><span id="google-connect-badge" class="badge">Not connected</span></div><p>Connect using your own Google Web application OAuth client ID. No client secret is needed.</p><details><summary>One-time setup</summary><ol><li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer">Google Cloud Console</a> and create a project.</li><li>Enable Gmail API, Google Calendar API and <a href="https://console.cloud.google.com/apis/library/tasks.googleapis.com" target="_blank" rel="noreferrer">Google Tasks API</a>.</li><li>Configure OAuth consent; add yourself as a test user if necessary.</li><li>Under Data Access add Gmail read-only, Gmail send, Calendar events and Google Tasks permissions (<code>https://www.googleapis.com/auth/tasks</code>). Create an OAuth client of type <b>Web application</b>, add the exact <b>Authorized JavaScript origin</b> shown below (no path), then copy its client ID. <code id="google-origin"></code></li></ol></details><form id="google-form"><label>Client ID<input id="client-id" placeholder="…apps.googleusercontent.com" required></label><button type="submit" class="secondary full">Save client ID</button></form><button id="google-auth" class="primary full">Start Google sign-in</button><div id="auth-link"></div><button id="google-disconnect" class="text-btn danger">Forget Google connection</button><p class="fine">Sign-in opens Google's official consent screen. Access tokens are stored in memory only and expire; authorize again after reopening Orbit or expiry. If you previously connected Google, enable Tasks API and authorize again for the new permission.</p></article>
+  <article class="panel"><div class="panel-head"><div class="appicon whatsapp">◉</div><div><h2>WhatsApp</h2><p>Personal + Business</p></div></div><div class="callout"><strong>Personal WhatsApp</strong><p>Ready to use. Orbit opens a draft in WhatsApp, and you press Send. It cannot read personal chats.</p></div><details><summary>Optional Business API</summary><p>Use a Meta Business Platform phone number and access token. Messaging policies, conversation windows and possible charges apply. This app attempts direct browser API sending where Meta permits CORS; incoming webhooks and template sending are not included. Tokens are session-only.</p><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/" target="_blank" rel="noreferrer">Official setup guide ↗</a><form id="wa-form"><label>Phone number ID<input id="wa-id" required placeholder="Numeric ID"></label><label>Graph API version<input id="wa-version" value="v27.0" required></label><label>Access token<input id="wa-token" required type="password" autocomplete="off"></label><button type="submit" class="primary full">Save Business connection</button></form><button id="wa-disconnect" class="text-btn danger">Forget Business token</button></details></article>
+  <article class="panel"><div class="panel-head"><div class="appicon custom">＋</div><div><h2>Connect another app</h2><p>Custom HTTPS API</p></div></div><p>Add one public HTTPS endpoint that supports browser CORS. Tokens and connector configuration are session-only. The AI can propose using it by name.</p><form id="connector-form"><label>Service name<input id="c-name" required placeholder="Notion, Todo API, etc."></label><label>Description<input id="c-desc" placeholder="What this endpoint does"></label><label>Exact endpoint URL<input id="c-url" type="url" required placeholder="https://api.example.com/tasks"></label><label>HTTP method<select id="c-method"><option>GET</option><option>POST</option></select></label><label>Allowed input keys (comma separated)<input id="c-fields" placeholder="title, due_date"></label><label>Bearer token (optional)<input id="c-token" type="password" autocomplete="off"></label><button type="submit" class="primary full">Add connection</button></form><div id="custom-list"></div></article>
+  </div>
+  <div class="callout"><strong>Privacy &amp; local setup</strong><p>The public site hosts only app code. OAuth access tokens and other secrets are held in this browser session, not uploaded to any Orbit server or stored persistently. Your public Google client ID and model choice are remembered locally. Google and other connected APIs receive only the requests you approve. Model requests are sent to localhost Ollama. Forgetting a connection removes local credentials but does not revoke access at the provider. You can revoke Google access at <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">Google Account connections</a>.</p></div>
+</section>
+<section id="activity" class="view" hidden><div class="view-intro"><div><h1>Activity</h1><p>Recent approved action outcomes on this device.</p></div></div><article class="panel" id="activity-list"></article></section>
+</main>
+</div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="./browser-api.js"></script>
+<script src="./app.js"></script>
+</body></html>
